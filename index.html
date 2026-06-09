@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latihan Soal Schematics NLC 2026</title>
+    <title>Latihan Soal Schematics NLC 2026 (Acak)</title>
     <style>
         :root {
             --bg-color: #121212;
@@ -36,6 +36,10 @@
         h1 {
             color: var(--primary);
             margin-bottom: 5px;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95em;
         }
         .question-card {
             background-color: var(--card-bg);
@@ -114,127 +118,151 @@
     <div class="container">
         <div class="header">
             <h1>Latihan NLC Schematics ITS 2026</h1>
-            <p>15 Soal Logika Eksklusif (Mengikuti Pola NLC 2025)</p>
+            <p class="subtitle">⚡ Soal & Pilihan Diacak Otomatis Setiap Kali Halaman Di-refresh ⚡</p>
         </div>
         <div id="quiz-container"></div>
     </div>
 
     <script>
+        // Data kumpulan soal asli (tanpa nomor urut agar penomoran dinamis setelah diacak)
         const quizData = [
             {
-                question: "01. Andi, Budi, dan Ciko sedang bermain peran. Ada 3 peran: Kesatria (selalu jujur), Penipu (selalu bohong), dan Pengembara (bisa jujur maupun bohong).\n\nAndi berkata: \"Budi adalah penipunya.\"\nBudi berkata: \"Ciko adalah kesatrianya.\"\nCiko berkata: \"Akulah sang pengembara.\"\n\nBerdasarkan pernyataan di atas, siapakah yang memegang peran sebagai Kesatria?",
+                question: "Andi, Budi, dan Ciko sedang bermain peran. Ada 3 peran: Kesatria (selalu jujur), Penipu (selalu bohong), dan Pengembara (bisa jujur maupun bohong).\n\nAndi berkata: \"Budi adalah penipunya.\"\nBudi berkata: \"Ciko adalah kesatrianya.\"\nCiko berkata: \"Akulah sang pengembara.\"\n\nBerdasarkan pernyataan di atas, siapakah yang memegang peran sebagai Kesatria?",
                 options: ["Andi", "Budi", "Ciko", "Tidak ada yang Kesatria", "Informasi tidak cukup"],
                 correct: 0,
                 explanation: "Mari kita uji satu per satu. \n- Jika Ciko = Kesatria, maka pernyataannya 'Aku pengembara' adalah bohong. (Kontradiksi, Kesatria tidak bohong).\n- Jika Budi = Kesatria, maka Ciko = Kesatria (sesuai ucapan Budi). Kontradiksi karena hanya ada 1 Kesatria.\n- Berarti Andi = Kesatria. Pernyataannya 'Budi penipu' adalah jujur. Budi berbohong dengan menuduh Ciko Kesatria. Maka tersisa Ciko sebagai Pengembara (ia jujur mengatakan dirinya pengembara)."
             },
             {
-                question: "02. Elsi sedang bereksperimen dengan selembar kertas ajaib yang bisa memotong benda apapun secara datar. Di depannya ada sebuah Limas Segitiga Beraturan (Tetrahedron) pejal.\nDari pilihan berikut, bangun datar apakah yang TIDAK MUNGKIN terbentuk dari irisan kertas dengan limas segitiga tersebut?",
+                question: "Elsi sedang bereksperimen dengan selembar kertas ajaib yang bisa memotong benda apapun secara datar. Di depannya ada sebuah Limas Segitiga Beraturan (Tetrahedron) pejal.\nDari pilihan berikut, bangun datar apakah yang TIDAK MUNGKIN terbentuk dari irisan kertas dengan limas segitiga tersebut?",
                 options: ["Segitiga Sama Kaki", "Jajar Genjang", "Persegi", "Segi Lima", "Trapesium"],
                 correct: 3,
                 explanation: "Sebuah limas segitiga (tetrahedron) hanya memiliki 4 sisi (bidang). Oleh karena itu, irisan bidang datar maksimum yang bisa terbentuk adalah poligon dengan 4 sisi (segi empat). Segi lima (membutuhkan potongan pada 5 sisi) sangat mustahil terbentuk."
             },
             {
-                question: "03. Elsi ingin menaiki sebuah tangga yang memiliki total 10 anak tangga. Karena kakinya jenjang, dalam satu kali langkah ia bisa langsung menaiki 1 anak tangga, 2 anak tangga, atau 5 anak tangga sekaligus.\nBerapa banyak cara berbeda Elsi dapat mengatur langkahnya untuk mencapai tepat anak tangga ke-10? (Urutan melangkah diperhatikan)",
+                question: "Elsi ingin menaiki sebuah tangga yang memiliki total 10 anak tangga. Karena kakinya jenjang, dalam satu kali langkah ia bisa langsung menaiki 1 anak tangga, 2 anak tangga, atau 5 anak tangga sekaligus.\nBerapa banyak cara berbeda Elsi dapat mengatur langkahnya untuk mencapai tepat anak tangga ke-10? (Urutan melangkah diperhatikan)",
                 options: ["105 cara", "115 cara", "128 cara", "135 cara", "150 cara"],
                 correct: 2,
-                explanation: "Ini diselesaikan dengan Dynamic Programming: f(n) = f(n-1) + f(n-2) + f(n-5).\nNilai awal: f(0)=1, f(1)=1, f(2)=2, f(3)=3, f(4)=5.\nf(5)=f(4)+f(3)+f(0) = 5+3+1 = 9.\nf(6)=9+5+1=15. f(7)=15+9+2=26.\nf(8)=26+15+3=44. f(9)=44+26+5=75.\nf(10) = f(9)+f(8)+f(5) = 75 + 44 + 9 = 128."
+                explanation: "Ini diselesaikan dengan Dynamic Programming: f(n) = f(n-1) + f(n-2) + f(n-5).\nNilai awal: f(0)=1, f(1)=1, f(2)=2, f(3)=3, f(4)=5.\nf(5)=f(4)+f(3)+f(0) = 5+3+1 = 9.\nf(6)=9+5+1=15. f(7)=15+9+2=26.\nf(8)=26+15+3=44. f(9)=44+26+5=75.\nf(10) = f(9)+f(8)+f(5) = 75 + 44 + 9 = 128 cara."
             },
             {
-                question: "04. Pisi memberikan Elsi angka 5. Elsi diminta mengubah angka tersebut menjadi 23 dengan operasi seminimal mungkin.\nAturannya, Elsi hanya boleh melakukan dua jenis operasi: 'Dikali 3' atau 'Dikurang 2'.\nBerapa jumlah minimum operasi yang dibutuhkan?",
+                question: "Pisi memberikan Elsi angka 5. Elsi diminta mengubah angka tersebut menjadi 23 dengan operasi seminimal mungkin.\nAturannya, Elsi hanya boleh melakukan dua jenis operasi: 'Dikali 3' atau 'Dikurang 2'.\nBerapa jumlah minimum operasi yang dibutuhkan?",
                 options: ["4", "5", "6", "7", "8"],
                 correct: 1,
                 explanation: "Kita bisa melacak mundur (reverse) dari 23 dengan membalik operasi menjadi '+ 2' dan 'dibagi 3':\n23 (+2) -> 25 (+2) -> 27 (/3) -> 9 (/3) -> 3 (+2) -> 5.\nLangkah maju: 5 dikurang 2 (3), lalu dikali 3 (9), lalu dikali 3 (27), lalu dikurang 2 (25), lalu dikurang 2 (23).\nTotal ada 5 operasi."
             },
             {
-                question: "05. Jika pada tantangan sebelumnya Elsi menggunakan bidak Ratu (Queen), kali ini Elsi diminta meletakkan bidak Kuda (Knight) sebanyak-banyaknya di atas papan catur standar ukuran 8x8.\nSyaratnya masih sama: Tidak boleh ada satupun Kuda yang saling menyerang.\nBerapa maksimal bidak Kuda yang bisa diletakkan?",
+                question: "Jika pada tantangan sebelumnya Elsi menggunakan bidak Ratu (Queen), kali ini Elsi diminta meletakkan bidak Kuda (Knight) sebanyak-banyaknya di atas papan catur standar ukuran 8x8.\nSyaratnya masih sama: Tidak boleh ada satupun Kuda yang saling menyerang.\nBerapa maksimal bidak Kuda yang bisa diletakkan?",
                 options: ["16", "24", "32", "48", "64"],
                 correct: 2,
                 explanation: "Pergerakan Kuda catur selalu berpindah dari kotak berwarna putih ke hitam, atau sebaliknya. Agar tidak saling serang, kita cukup meletakkan semua Kuda di kotak dengan warna yang sama (misal: di semua kotak putih saja). Papan catur 8x8 memiliki 64 kotak (32 putih, 32 hitam). Jadi maksimal kita bisa meletakkan 32 Kuda."
             },
             {
-                question: "06. Pisi menemukan brankas dengan sandi biner 4-bit (D1, D2, D3, D4).\nPetunjuknya:\n- D1 adalah awal dari bilangan asli.\n- D2 adalah kebalikan dari D1.\n- D3 adalah hasil operasi (D1 OR D2).\n- D4 adalah hasil operasi (D2 AND D3).\nBerapa nilai sandi tersebut jika dikonversi menjadi bilangan desimal biasa?",
+                question: "Pisi menemukan brankas dengan sandi biner 4-bit (D1, D2, D3, D4).\nPetunjuknya:\n- D1 adalah awal dari bilangan asli.\n- D2 adalah kebalikan dari D1.\n- D3 adalah hasil operasi (D1 OR D2).\n- D4 adalah hasil operasi (D2 AND D3).\nBerapa nilai sandi tersebut jika dikonversi menjadi bilangan desimal biasa?",
                 options: ["8", "9", "10", "11", "12"],
                 correct: 2,
                 explanation: "- D1 = awal bilangan asli = 1.\n- D2 = kebalikan D1 = 0.\n- D3 = 1 OR 0 = 1.\n- D4 = 0 AND 1 = 0.\nSandi biner: 1010. Jika diubah ke desimal = (1x8) + (0x4) + (1x2) + (0x1) = 10."
             },
             {
-                question: "07. Terdapat 4 alien yang sedang diinterogasi: A, B, C, dan D. Hanya ada 1 alien yang Jujur, sisanya (3 alien) adalah Pembohong.\nA berkata: \"B berbohong.\"\nB berkata: \"C jujur.\"\nC berkata: \"A berbohong.\"\nD berkata: \"Kami berempat berbohong.\"\nSiapakah alien yang Jujur?",
+                question: "Terdapat 4 alien yang sedang diinterogasi: A, B, C, dan D. Hanya ada 1 alien yang Jujur, sisanya (3 alien) adalah Pembohong.\nA berkata: \"B berbohong.\"\nB berkata: \"C jujur.\"\nC berkata: \"A berbohong.\"\nD berkata: \"Kami berempat berbohong.\"\nSiapakah alien yang Jujur?",
                 options: ["Alien A", "Alien B", "Alien C", "Alien D", "Tidak dapat ditentukan"],
                 correct: 0,
                 explanation: "Jika A jujur: Maka B bohong. Karena B bohong, maka tuduhan B (C jujur) adalah salah, artinya C bohong. C menuduh A bohong, namun karena C pembohong, kenyataannya A memang Jujur (cocok!).\nAlien D pasti bohong (karena jika D jujur, terjadi paradoks). Maka A adalah satu-satunya alien yang jujur."
             },
             {
-                question: "08. Elsi ingin memasukkan koin ke mesin penjual otomatis untuk item seharga 7 koin. Ia memiliki pecahan koin bernilai 1, 2, dan 5. (Urutan koin yang dimasukkan akan dianggap sebagai pola yang berbeda).\nBerapa banyak cara kombinasi urutan memasukkan koin untuk mencapai angka 7?",
+                question: "Elsi ingin memasukkan koin ke mesin penjual otomatis untuk item seharga 7 koin. Ia memiliki pecahan koin bernilai 1, 2, dan 5. (Urutan koin yang dimasukkan akan dianggap sebagai pola yang berbeda).\nBerapa banyak cara kombinasi urutan memasukkan koin untuk mencapai angka 7?",
                 options: ["18", "24", "26", "28", "32"],
                 correct: 2,
                 explanation: "Sama seperti kasus DP anak tangga: f(n) = f(n-1) + f(n-2) + f(n-5).\nf(0)=1, f(1)=1, f(2)=2, f(3)=3, f(4)=5, f(5)=9, f(6)=15.\nMaka f(7) = f(6) + f(5) + f(2) = 15 + 9 + 2 = 26 cara."
             },
             {
-                question: "09. Pisi menantang Elsi mengubah angka 10 menjadi 100 dengan operasi seminimal mungkin.\nAturan operasi yang diperbolehkan hanya: \"Ditambah 5\" atau \"Dikali 2\".\nBerapa operasi minimal yang harus dilakukan?",
+                question: "Pisi menantang Elsi mengubah angka 10 menjadi 100 dengan operasi seminimal mungkin.\nAturan operasi yang diperbolehkan hanya: \"Ditambah 5\" atau \"Dikali 2\".\nBerapa operasi minimal yang harus dilakukan?",
                 options: ["4", "5", "6", "7", "8"],
                 correct: 1,
                 explanation: "Cara tercepat bukan dengan mengali 2 secepat mungkin, tapi menambahkannya terlebih dulu agar hasil kalinya eksponensial maksimal menuju 100.\n10 (+5) -> 15 (+5) -> 20 (+5) -> 25 (*2) -> 50 (*2) -> 100.\nTotal = 5 operasi."
             },
             {
-                question: "10. Di papan catur standar 8x8, Elsi ditantang menyusun bidak Raja (King) sebanyak-banyaknya tanpa ada satupun yang berada dalam posisi saling memakan (Raja menyerang 1 petak ke segala arah).\nBerapa jumlah maksimum Raja yang bisa diletakkan?",
+                question: "Di papan catur standar 8x8, Elsi ditantang menyusun bidak Raja (King) sebanyak-banyaknya tanpa ada satupun yang berada dalam posisi saling memakan (Raja menyerang 1 petak ke segala arah).\nBerapa jumlah maksimum Raja yang bisa diletakkan?",
                 options: ["8", "12", "16", "20", "32"],
                 correct: 2,
                 explanation: "Raja menguasai kotak 3x3 di sekitarnya. Untuk papan 8x8, kita bisa membagi papan menjadi blok-blok berukuran 2x2. Di dalam setiap blok 2x2, kita hanya bisa meletakkan maksimal 1 Raja agar tidak saling menempel.\nKarena papan 8x8 terdiri dari 16 blok 2x2, jumlah maksimal Raja adalah 16."
             },
             {
-                question: "11. Umur A, B, dan C semuanya merupakan bilangan Prima di bawah 10.\nDiketahui: A lebih besar dari B. C lebih kecil dari A. Dan jumlah umur B dan C sama dengan umur A (B + C = A).\nBerapakah umur A?",
+                question: "Umur A, B, dan C semuanya merupakan bilangan Prima di bawah 10.\nDiketahui: A lebih besar dari B. C lebih kecil dari A. Dan jumlah umur B dan C sama dengan umur A (B + C = A).\nBerapakah umur A?",
                 options: ["2", "3", "5", "7", "11"],
                 correct: 2,
                 explanation: "Bilangan prima di bawah 10 adalah 2, 3, 5, dan 7.\nSatu-satunya penjumlahan dua bilangan prima yang menghasilkan bilangan prima di daftar tersebut adalah 2 + 3 = 5.\nMaka B = 2 atau 3, C = 3 atau 2. Dan A pasti = 5."
             },
             {
-                question: "12. Sebuah bangun ruang Tabung Pejal Sempurna (Silinder) dipotong / diiris lurus oleh selembar kertas ajaib.\nBangun datar manakah yang TIDAK BISA terbentuk dari irisan silinder tersebut?",
+                question: "Sebuah bangun ruang Tabung Pejal Sempurna (Silinder) dipotong / diiris lurus oleh selembar kertas ajaib.\nBangun datar manakah yang TIDAK BISA terbentuk dari irisan silinder tersebut?",
                 options: ["Lingkaran", "Elips (Oval)", "Persegi Panjang", "Segitiga", "Potongan Elips"],
                 correct: 3,
                 explanation: "Irisan mendatar menghasilkan Lingkaran. Irisan miring menghasilkan Elips. Irisan tegak lurus menghasilkan Persegi Panjang.\nSegitiga tidak mungkin terbentuk karena tabung tidak memiliki sudut lancip (vertex) atau sisi datar segitiga pada penampangnya."
             },
             {
-                question: "13. Barisan angka unik:\n1, 11, 21, 1211, 111221, X.\nBerapakah nilai X?",
+                question: "Barisan angka unik:\n1, 11, 21, 1211, 111221, X.\nBerapakah nilai X?",
                 options: ["312211", "211211", "221112", "311221", "122111"],
                 correct: 0,
                 explanation: "Ini adalah 'Look and Say Sequence'.\nAngka sebelumnya dibaca bersuara:\n- 1 dibaca 'satu angka 1' (11).\n- 11 dibaca 'dua angka 1' (21).\n- 21 dibaca 'satu angka 2, satu angka 1' (1211).\n- 1211 dibaca 'satu angka 1, satu angka 2, dua angka 1' (111221).\n- Maka 111221 dibaca 'tiga angka 1, dua angka 2, satu angka 1' -> 312211."
             },
             {
-                question: "14. Pisi ingin membuat sebuah PIN 4 digit untuk brankasnya. \nSyarat PIN tersebut:\n1. Semua digit harus angka ganjil.\n2. Tidak boleh ada angka yang berulang.\nBerapa banyak kemungkinan PIN yang bisa dibuat Pisi?",
+                question: "Pisi ingin membuat sebuah PIN 4 digit untuk brankasnya. \nSyarat PIN tersebut:\n1. Semua digit harus angka ganjil.\n2. Tidak boleh ada angka yang berulang.\nBerapa banyak kemungkinan PIN yang bisa dibuat Pisi?",
                 options: ["24", "60", "120", "240", "720"],
                 correct: 2,
                 explanation: "Angka ganjil dari 0-9 ada lima angka: {1, 3, 5, 7, 9}.\nKarena PIN 4 digit tanpa pengulangan (permutasi), maka perhitungannya:\n5 x 4 x 3 x 2 = 120 kombinasi PIN."
             },
             {
-                question: "15. Pisi sedang merancang algoritma. Dimulai dari angka 1, program harus mencapai target angka 100.\nOperasi yang tersedia:\n- 'Dikali 2'\n- 'Ditambah 1'\nBerapa jumlah total operasi paling sedikit yang diperlukan?",
+                question: "Pisi sedang merancang algoritma. Dimulai dari angka 1, program harus mencapai target angka 100.\nOperasi yang tersedia:\n- 'Dikali 2'\n- 'Ditambah 1'\nBerapa jumlah total operasi paling sedikit yang diperlukan?",
                 options: ["6", "7", "8", "9", "10"],
                 correct: 2,
                 explanation: "Analisis dengan jalan mundur dari 100 ('Dibagi 2' (jika genap) atau 'Dikurang 1'):\n100 (/2) = 50\n50 (/2) = 25\n25 (-1) = 24\n24 (/2) = 12\n12 (/2) = 6\n6 (/2) = 3\n3 (-1) = 2\n2 (/2) = 1\nAda tepat 8 langkah/operasi dari 100 menuju 1, maka butuh minimal 8 operasi untuk dari 1 menuju 100."
             }
         ];
 
+        // Fungsi Algoritma Fisher-Yates untuk mengacak array secara acak sempurna
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
         const container = document.getElementById('quiz-container');
 
+        // 1. Acak urutan Kumpulan Soal terlebih dahulu
+        shuffleArray(quizData);
+
+        // 2. Render soal ke halaman HTML
         quizData.forEach((item, index) => {
             const card = document.createElement('div');
             card.className = 'question-card';
             
-            const questionHtml = `<div class="question-text">${item.question}</div>`;
+            // Format nomor urut dinamis agar selalu rapi (01, 02, ... 15)
+            const questionNumber = String(index + 1).padStart(2, '0');
+            const questionHtml = `<div class="question-text"><strong>Soal ${questionNumber}:</strong>\n${item.question}</div>`;
+            
+            // Map opsi jawaban asli ke bentuk objek yang menyimpan status kebenarannya
+            let mappedOptions = item.options.map((opt, optIndex) => {
+                return { text: opt, isCorrect: optIndex === item.correct };
+            });
+
+            // 3. Acak pilihan ganda (A sampai E) untuk soal ini
+            shuffleArray(mappedOptions);
             
             let optionsHtml = '<ul class="options">';
             const labels = ['A', 'B', 'C', 'D', 'E'];
-            item.options.forEach((opt, optIndex) => {
+            
+            mappedOptions.forEach((opt, optIndex) => {
                 optionsHtml += `
                     <li>
-                        <button class="option-btn" onclick="checkAnswer(this, ${index}, ${optIndex})">
-                            <span class="option-label">${labels[optIndex]}.</span> ${opt}
+                        <button class="option-btn" data-correct="${opt.isCorrect}" onclick="checkAnswer(this)">
+                            <span class="option-label">${labels[optIndex]}.</span> ${opt.text}
                         </button>
                     </li>
                 `;
             });
             optionsHtml += '</ul>';
 
-            const explanationHtml = `<div class="explanation" id="exp-${index}">
+            const explanationHtml = `<div class="explanation">
                 <strong>Pembahasan:</strong><br>
                 ${item.explanation}
             </div>`;
@@ -243,24 +271,29 @@
             container.appendChild(card);
         });
 
-        window.checkAnswer = function(btn, questionIndex, selectedOption) {
+        // Fungsi pengecekan jawaban setelah tombol diklik
+        window.checkAnswer = function(btn) {
             const card = btn.closest('.question-card');
             const buttons = card.querySelectorAll('.option-btn');
             const explanation = card.querySelector('.explanation');
-            const correctIndex = quizData[questionIndex].correct;
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
 
-            // Disable all buttons in this question
+            // Kunci semua pilihan tombol agar tidak bisa diklik ulang
             buttons.forEach(b => b.disabled = true);
 
-            if (selectedOption === correctIndex) {
+            if (isCorrect) {
                 btn.classList.add('correct');
             } else {
                 btn.classList.add('wrong');
-                // Highlight correct answer
-                buttons[correctIndex].classList.add('correct');
+                // Otomatis cari opsi yang benar lalu tandai hijau
+                buttons.forEach(b => {
+                    if (b.getAttribute('data-correct') === 'true') {
+                        b.classList.add('correct');
+                    }
+                });
             }
 
-            // Show explanation
+            // Tampilkan kotak pembahasan secara dinamis
             explanation.style.display = 'block';
         };
     </script>
